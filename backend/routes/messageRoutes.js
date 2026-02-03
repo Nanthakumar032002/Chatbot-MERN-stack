@@ -21,6 +21,17 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.delete("/trash/:messageId", async (req, res) =>{
+  try{
+    const messageId = req.params.messageId;
+    const messageDelete = await Message.findByIdAndDelete(messageId)
+    res.status(200).json({message:"Message deleted successfully"});
+  }
+  catch(err){
+    res.status(500).json({error:err.message});
+  }
+})
+
 router.get("/:conversationId", async (req, res) => {
     try {
       const messages = await Message.find({
@@ -47,6 +58,7 @@ router.get("/", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
 
 module.exports = router;
 
